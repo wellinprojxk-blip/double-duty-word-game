@@ -5,7 +5,7 @@
 //
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -32,7 +32,14 @@ if (!existsSync(shotsDir)) {
   process.exit(1);
 }
 
-rmSync(out, { recursive: true, force: true });
+// Clear only the entries INSIDE the output directory, never the directory itself:
+// in the grader /output is a mount point the program cannot remove, rename or chmod,
+// and it starts empty anyway, so there is nothing to clear there.
+if (existsSync(out)) {
+  for (const entry of readdirSync(out)) {
+    rmSync(join(out, entry), { recursive: true, force: true });
+  }
+}
 mkdirSync(out, { recursive: true });
 cpSync(gameDir, join(out, 'game'), { recursive: true });
 cpSync(shotsDir, join(out, 'screenshots'), { recursive: true });
