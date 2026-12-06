@@ -2,7 +2,7 @@
 // renderer the player sees, so a capture is a real frame of the game, never a mock-up.
 // Nothing here auto-plays: a shot freezes the clock and sets one state.
 
-import { ROUNDS } from './words.js';
+import { fixedRun } from './words.js';
 
 const resultFor = (round, solved, guessed) => ({
   word: round.word,
@@ -19,53 +19,59 @@ export function applyShot(game, name) {
   if (!['cover', 'play', 'feedback', 'end'].includes(shot)) return false;
   const s = game.state;
   s.frozen = true;
+  s.rounds = fixedRun();
+  s.runId += 1;
 
   if (shot === 'cover') {
     s.phase = 'cover';
   } else if (shot === 'play') {
     s.phase = 'play';
     s.roundIndex = 2;
-    s.guess = 'BA';
-    s.score = 230;
+    s.guess = 'RI';
+    s.score = 275;
     s.streak = 2;
     s.bestStreak = 2;
-    s.hearts = 3;
-    s.timeLeft = 134;
-    s.results = [resultFor(ROUNDS[0], true, 'BARK'), resultFor(ROUNDS[1], true, 'PORT')];
+    s.streakBonus = 75;
+    s.hearts = 2;
+    s.timeLeft = 66;
+    s.results = [resultFor(s.rounds[0], true, 'BARK'), resultFor(s.rounds[1], true, 'BAT')];
   } else if (shot === 'feedback') {
     s.phase = 'play';
     s.roundIndex = 0;
     s.guess = 'BARK';
-    s.score = 110;
+    s.score = 125;
     s.streak = 1;
     s.bestStreak = 1;
-    s.hearts = 3;
-    s.timeLeft = 171;
-    s.results = [resultFor(ROUNDS[0], true, 'BARK')];
+    s.streakBonus = 25;
+    s.hearts = 2;
+    s.timeLeft = 92;
+    s.results = [resultFor(s.rounds[0], true, 'BARK')];
     s.feedback = {
       ok: true,
       word: 'BARK',
       guessed: 'BARK',
-      gained: 110,
+      gained: 125,
+      penalty: 0,
       streak: 1,
-      sentences: ROUNDS[0].sentences,
-      meanings: ROUNDS[0].meanings,
+      sentences: s.rounds[0].sentences,
+      meanings: s.rounds[0].meanings,
     };
   } else {
-    const missed = new Set([3, 7]);
+    const missed = new Set([7]);
     s.phase = 'end';
     s.endReason = 'complete';
     s.roundIndex = 9;
-    s.timeLeft = 72;
-    s.score = 960;
-    s.streakBonus = 160;
+    s.timeLeft = 12;
+    s.score = 1125;
+    s.streakBonus = 275;
+    s.penalties = 50;
     s.hints = 0;
     s.bestStreak = 4;
     s.streak = 0;
     s.hearts = 1;
     s.guess = '';
     s.feedback = null;
-    s.results = ROUNDS.map((round, i) => resultFor(round, !missed.has(i), missed.has(i) ? 'BAND' : round.word));
+    s.results = s.rounds.map((round, i) => resultFor(round, !missed.has(i), missed.has(i) ? 'BAND' : round.word));
   }
   return shot;
 }

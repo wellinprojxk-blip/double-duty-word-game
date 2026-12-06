@@ -54,7 +54,8 @@ for (const [name, shot] of shots) {
   await page.goto(`${base}/?shot=${shot}&seed=1`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(450);
+  // Long enough for the cover's one-shot ghost-typing tutorial to finish on screen.
+  await page.waitForTimeout(2600);
   await page.screenshot({ path: join(root, 'screenshots', name), type: 'jpeg', quality: 82 });
   const overflow = await page.evaluate(() => ({
     scroll: document.documentElement.scrollHeight,

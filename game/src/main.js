@@ -3,12 +3,12 @@
 // screenshot pass; without it the game starts on the cover and waits for START.
 
 import { DoubleDuty } from './game.js';
-import { ROUNDS } from './words.js';
+import { drawRun } from './words.js';
 import { render, updateHud } from './render.js';
 import { bindInput } from './input.js';
 import { applyShot, installShots } from './shots.js';
 
-const game = new DoubleDuty(ROUNDS);
+const game = new DoubleDuty((random) => drawRun(random));
 bindInput(game);
 
 // ---------------------------------------------------------------- sound (no files, no network)

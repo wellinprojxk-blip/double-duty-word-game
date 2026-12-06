@@ -1238,6 +1238,326 @@ kbd {
 
 .recap-foot { margin: 8px 0 0; padding-top: 7px; border-top: 1px solid rgba(30, 42, 42, 0.1); font-size: 9px; font-weight: 700; letter-spacing: 0.5px; text-align: center; color: #8a8f85; }
 
+/* =================================================================== v2 layout */
+
+/* ---- cover: one line of copy, one worked example, one ghost-typing tutorial ---- */
+
+.cover { align-items: center; }
+
+.cover-left {
+  justify-content: center;
+  gap: 2px;
+}
+
+.cover .title { font-size: clamp(54px, 6vw, 78px); }
+
+.tagline {
+  margin: 12px 0 22px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 1.9vw, 25px);
+  line-height: 1.3;
+  color: rgba(255, 247, 230, 0.92);
+}
+
+.tagline em { color: var(--amber); font-style: italic; }
+
+.example-card {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 800px;
+  min-height: 0;
+  padding: 24px 26px 18px;
+}
+
+.example-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.example-sentence {
+  display: block;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.1vw, 28px);
+  line-height: 1.34;
+  color: var(--ink);
+  animation: tutLit 0.5s ease-out 1.9s both;
+}
+
+.tut-gap {
+  display: inline-block;
+  width: 70px;
+  height: 1em;
+  margin: 0 9px;
+  border-bottom: 3px solid var(--amber);
+  vertical-align: -0.08em;
+}
+
+.tut-blank {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0;
+  padding: 18px 12px 12px;
+  border-radius: 12px;
+  background: rgba(15, 82, 87, 0.055);
+  border: 1px dashed rgba(185, 118, 31, 0.32);
+}
+
+.tut-word { display: flex; gap: 8px; }
+
+.tut-slot {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 64px;
+  border-radius: 8px;
+  border: 2px solid rgba(15, 82, 87, 0.3);
+  border-bottom-width: 4px;
+  background: var(--paper);
+  color: var(--teal);
+  font-family: var(--sans);
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.tut-slot span {
+  opacity: 0;
+  animation: tutType 0.01s linear forwards;
+  animation-delay: calc(0.35s + var(--i) * 0.35s);
+}
+
+.tut-finger {
+  position: absolute;
+  top: 10px;
+  left: calc(50% - 148px);
+  font-size: 30px;
+  line-height: 1;
+  pointer-events: none;
+  animation: tutHand 1.9s ease-in-out both;
+}
+
+.tut-caption {
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 2.2px;
+  color: rgba(15, 82, 87, 0.52);
+}
+
+.example-meanings {
+  align-self: stretch;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+@keyframes tutType {
+  to { opacity: 1; }
+}
+
+@keyframes tutLit {
+  from { box-shadow: inset 0 0 0 rgba(242, 165, 65, 0); }
+  to { box-shadow: inset 0 -0.44em 0 rgba(242, 165, 65, 0.5); }
+}
+
+@keyframes tutHand {
+  0% { transform: translateX(0) scale(1); opacity: 0; }
+  12% { transform: translateX(28px) scale(0.94); opacity: 1; }
+  30% { transform: translateX(70px) scale(0.94); }
+  52% { transform: translateX(120px) scale(0.94); }
+  74% { transform: translateX(168px) scale(0.94); }
+  88% { transform: translateX(196px) scale(0.94); opacity: 1; }
+  100% { transform: translateX(206px) scale(0.94); opacity: 0; }
+}
+
+.cover-right {
+  justify-content: center;
+  align-items: stretch;
+  align-self: center;
+}
+
+.cover-right .start-button { padding: 18px 18px 19px; }
+.cover-right .start-button span { font-size: 27px; }
+
+/* ---- play: the two sentences sit side by side, bridged by one shared blank ---- */
+
+.play-head { min-height: 30px; }
+
+.play-tools { display: flex; align-items: center; gap: 8px; }
+
+.help { position: relative; }
+
+.help summary {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 247, 230, 0.12);
+  border: 1px solid rgba(255, 247, 230, 0.28);
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.help summary::-webkit-details-marker { display: none; }
+.help summary:hover { background: rgba(255, 247, 230, 0.22); }
+.help[open] summary { background: var(--amber); border-color: var(--amber); color: #3b2406; }
+
+.help-pop {
+  position: absolute;
+  right: 0;
+  top: 38px;
+  z-index: 30;
+  width: 270px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 18px 34px rgba(3, 25, 27, 0.4), inset 0 -3px 0 rgba(30, 42, 42, 0.06);
+}
+
+.help-pop h3 {
+  margin: 0 0 6px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2.2px;
+  color: var(--amber-deep);
+}
+
+.help-pop p { margin: 0; font-size: 12px; line-height: 1.5; color: #4b5650; }
+.help-pop p b { color: var(--teal); }
+.help-pop p > span { color: rgba(75, 86, 80, 0.5); }
+.help-pop kbd {
+  height: 17px;
+  min-width: 17px;
+  background: rgba(15, 82, 87, 0.1);
+  border-color: rgba(15, 82, 87, 0.26);
+  color: var(--teal);
+  font-size: 9px;
+}
+
+.duel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.duel .sentence-card {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+  min-height: 200px;
+  padding: 18px 20px;
+}
+
+.duel .sentence {
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.45;
+}
+
+.sentence-gap {
+  display: inline-block;
+  width: 58px;
+  height: 0.95em;
+  margin: 0 7px;
+  border-bottom: 3px dashed var(--amber-deep);
+  vertical-align: -0.08em;
+}
+
+.bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 8px;
+  border-radius: 15px;
+  background: rgba(6, 43, 46, 0.5);
+  border: 1px solid rgba(242, 165, 65, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 247, 230, 0.07), 0 12px 24px rgba(3, 25, 27, 0.2);
+}
+
+.bridge-label {
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 2.4px;
+  color: var(--amber);
+}
+
+.bridge .slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  margin: 0;
+}
+
+.bridge .letter-slot {
+  width: 29px;
+  height: 37px;
+  border-width: 2px;
+  border-bottom-width: 3px;
+  font-size: 18px;
+}
+
+.bridge .letter-slot:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.bridge-line {
+  position: relative;
+  width: 74%;
+  height: 2px;
+  background: rgba(242, 165, 65, 0.5);
+}
+
+.bridge-line::before,
+.bridge-line::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  border: 5px solid transparent;
+}
+
+.bridge-line::before { left: -1px; border-right-color: rgba(242, 165, 65, 0.7); }
+.bridge-line::after { right: -1px; border-left-color: rgba(242, 165, 65, 0.7); }
+
+.bridge-hint {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+  text-align: center;
+  color: var(--amber-soft);
+}
+
+@media (max-width: 760px) {
+  .duel { grid-template-columns: 1fr; }
+  .duel .sentence-card { min-height: 0; }
+  .bridge { order: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tut-slot span,
+  .tut-finger,
+  .example-sentence { animation: none; opacity: 1; }
+  .example-sentence { box-shadow: inset 0 -0.44em 0 rgba(242, 165, 65, 0.5); }
+}
+
 /* ------------------------------------------------------------------ narrow screens */
 
 @media (max-width: 1080px) {
